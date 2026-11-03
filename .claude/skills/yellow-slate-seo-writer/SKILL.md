@@ -66,10 +66,16 @@ question in different words is what never works.
 **Work down this ladder until something pays out.** Stop at the first rung that gives a result;
 only an empty rung sends you to the next.
 
-1. `"<school name>" <locality> reviews rating parents Justdial`
-2. `"<school name>" <locality> Google Maps reviews rating`
-3. `careers360 OR schoolmykids OR sulekha "<school name>" <locality> reviews rating`
-4. `"<school name>" <locality> parents review facebook OR mouthshut`
+**Search on the school name and the city, never the area.** Yellow Slate asks for reviews of
+the school by name and city: parents rate the school, not the branch, and adding the area only
+hides the listing that carries the ratings. Ratings for another branch of the same school in the
+same city count -- say so in the review base. A different school, or the same name in another
+city, does not.
+
+1. `"<school name>" <city> reviews rating parents Justdial`
+2. `"<school name>" <city> Google Maps reviews rating`
+3. `careers360 OR schoolmykids OR sulekha "<school name>" <city> reviews rating`
+4. `"<school name>" <city> parents review facebook OR mouthshut`
 
 Also check Yellow Slate's own profile for the school.
 

@@ -65,6 +65,10 @@ cheap. A wrong number is published.
 
 ## reviews
 
+Reviews match on name and **city**, not on the area: parents rate the school, not the
+branch. A listing for another branch of the same school in the same city counts — note it
+in `REVIEWS_BASE`. A different school, or the same name in another city, still does not.
+
 1. Open the Justdial listing — the URL you were given, or find it by searching Justdial
    for the school within its city.
 2. `get_page_text` with `max_chars: 20000`. A Justdial page is huge, and the 50,000

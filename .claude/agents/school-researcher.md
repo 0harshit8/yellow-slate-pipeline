@@ -60,6 +60,12 @@ Before you trust any page, check that **both** the school name and the locality
 match the school you were given. If only the name matches, it is the wrong page.
 Say so and keep looking.
 
+**Reviews are the one exception, and only on the locality half.** The name and the
+city must still match exactly; the area or branch need not. Ratings for the same
+school in the same city count, whichever branch or locality the page names — say
+so in `REVIEWS_BASE` when the page is plainly a different branch. A different
+school, or the same name in another city, is still the wrong page.
+
 **Invented data.** Never fill a field with something you did not find. An
 omitted row is correct; a guessed row is a published error.
 
@@ -124,12 +130,15 @@ These are worked out from past runs. Use them rather than inventing your own.
   the Kolar blog. A single annual or per-class figure from rung 3 or 4 beats no
   figure, so take it and name the source.
 
-- **Reviews — the same ladder, same rule.**
+- **Reviews — the same ladder, but search on the city, not the locality.**
+  Yellow Slate asks for reviews of the school by name and city: parents rate the
+  school, not the branch, and adding the area only hides the listing that carries
+  the ratings. So `<city>` in every review query, never `<area>`.
 
-  1. `"<school name>" <locality> reviews rating parents Justdial`
-  2. `"<school name>" <locality> Google Maps reviews rating`
-  3. `careers360 OR schoolmykids OR sulekha "<school name>" <locality> reviews rating`
-  4. `"<school name>" <locality> parents review facebook OR mouthshut`
+  1. `"<school name>" <city> reviews rating parents Justdial`
+  2. `"<school name>" <city> Google Maps reviews rating`
+  3. `careers360 OR schoolmykids OR sulekha "<school name>" <city> reviews rating`
+  4. `"<school name>" <city> parents review facebook OR mouthshut`
 
   A star rating with a vote count is a result. So is a handful of written
   reviews. Measured on Kolar: the picker's own pages showed Justdial listing 23

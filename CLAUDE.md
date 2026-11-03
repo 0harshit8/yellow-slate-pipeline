@@ -43,4 +43,10 @@
   out. A school with no photo anywhere is a notes.md line and a QC warning, not a failed
   blog -- the user fills those in by hand, and `stages/draft.py` uploads whatever sits in
   `output/<slug>/images/` either way.
+- Parent reviews are matched on school name + city, never the area or branch. That is what
+  Yellow Slate asked for: parents rate the school, not the branch, and an area in the query
+  only hides the listing that carries the ratings. Ratings from another branch of the same
+  school in the same city count, with a note in `REVIEWS_BASE`; a different school, or the
+  same name in another city, is still the wrong page. Fees, the registry record and the
+  campus photo keep the stricter name + locality match.
 <!-- end claude-reflect -->
