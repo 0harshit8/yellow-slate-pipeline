@@ -145,9 +145,10 @@ Use the yellow-slate-seo-writer skill to write one blog. This is a batch run wit
      never "Careers360 lists 3,637 students". Put any caveat in plain words instead: "Fees are
      for 2025-26 and include boarding." The school, its board (CBSE, ICSE, CISCE) and
      government registries may be named.
-     Every fee section still needs its `Source:` line. Name the school's own page when the
-     figure came from it (`Source: <School> Official Website — Fee Structure`); otherwise
-     write exactly `Source: Yellow Slate research`. Never a third-party name on that line.
+     Nothing in the blog attributes a figure to anyone — not a directory, not Yellow Slate,
+     not the school's own website. No `Source:` line under a fee table, no "according to",
+     and the word "source" nowhere in the post at all; QC fails a post that contains it.
+     Put any caveat in plain words instead: "Fees are for 2026-27 and include transport."
      The review percentages must match the percentages in the blog text exactly.
      Every school whose fact sheet carries any review signal gets category percentages and a
      graph, no matter how thin or contradictory the base — derive them from whatever exists

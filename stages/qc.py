@@ -20,6 +20,11 @@ NAMED_SOURCE = re.compile(
     r"\b(edustoke|ezyschooling|careers\s?360|educationworld|education\s world|justdial"
     r"|schoolmykids|ambitionbox|uniapply|targetstudy|indiastudychannel|edutribe"
     r"|leverage\s?edu|sulekha|mouthshut|wikipedia|glassdoor|indeed)\b", re.I)
+# The post attributes nothing to anyone -- not a directory, not Yellow Slate, not even the
+# school's own website. So the word itself cannot appear: a `Source:` line under a fee table
+# is attribution whoever it names. The fact sheets in data/research/ keep every source URL;
+# this rule only covers blog.md.
+SOURCE_WORD = re.compile(r"\bsources?\b", re.I)
 BULLET = re.compile(r"^[ \t]*[-*][ \t]+(.*)$", re.M)
 # A fee amount in any form the writer uses. The three-tier fee rule turns on whether one is present.
 FEE_AMOUNT = re.compile(r"(?:₹|Rs\.?\s*)\d")
@@ -59,7 +64,7 @@ ABSENCE_LINE = re.compile(
 ABSENCE_REASON_WORDS = 8
 
 # What a declared absence is allowed to excuse. Nothing else in the section is touched, so
-# a school with no published fee still needs its Source line, its bullets and its shortcode.
+# a school with no published fee still needs its bullets and its shortcode.
 EXCUSED = {
     "fee": ("fee section has no amount",),
     "reviews": ("no parent review graph", "review section has no percentages"),
@@ -241,8 +246,6 @@ def check_school(name, text, folder, slug=None):
     # rather than a table. Only a section with no table and no amount at all is a real miss.
     elif "|" not in fee and not FEE_AMOUNT.search(fee):
         issues.append("fee section has no amount")
-    elif "source:" not in fee.lower():
-        issues.append("fee table has no Source: line")
 
     # The two table links, against this school's CMS slug. The writer was told to build them
     # from the school's name, which drops the locality the real slug ends in, so all 16 links
@@ -341,6 +344,9 @@ def check_blog(md, keyword, expected_ids=None, folder=None, meta=None, notes=Non
     named = sorted({n.strip() for n in NAMED_SOURCE.findall(md)}, key=str.lower)
     rule(not named, "no third-party site named in the post"
                     + (f" -> {', '.join(named)}" if named else ""))
+    cited = sorted({c.strip() for c in SOURCE_WORD.findall(md)}, key=str.lower)
+    rule(not cited, "the post never says 'source'"
+                    + (f" -> {', '.join(cited)}" if cited else ""))
     bad_links = [l for l in READ_MORE.findall(md) if l != l.lower() or re.search(r"[\s_]", l)]
     rule(not bad_links, "read_more_blogs links lowercase-hyphenated" + (f" -> {bad_links}" if bad_links else ""))
     # Over the whole post as well as per school. The per-school rule above only fires when the

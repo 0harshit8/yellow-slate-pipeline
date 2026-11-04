@@ -129,10 +129,12 @@ Write a 2–3 sentence plain-text paragraph that consolidates the most searchabl
 
 ### H3: `### [School Name] Parent Review`
 
-**Opening line** — Choose ONE style and use it **consistently** throughout the entire blog:
+**Opening line** — use this one, the same way in every school section:
 
-- **Style A:** "Based on our recent research on various platforms and conversation with parents here is our observation about the school,"
-- **Style B:** "Recently, we engaged in conversations with parents, and based on their feedback along with insights from other digital sources, we found that:"
+"Based on our recent research on various platforms and conversation with parents here is our observation about the school,"
+
+The older "insights from other digital sources" opening is retired: the post attributes nothing
+to anyone and the word "source" cannot appear in it at all.
 
 Then list **4–6 bullet points** with percentage-based sentiment breakdowns:
 
@@ -217,22 +219,15 @@ After the text-based review bullet points, include a **visual graph** that summa
 - Use `—` for any column where data is not available for that specific class.
 - Always include the `Class` and `Annual Fee` columns at minimum. Add `Board`, `Other Charges`, `One-Time Charges`, or other columns only when that data is available.
 
-**Source citation (mandatory):** Immediately below every fee table, include a line stating where the fee data was sourced from. Format:
+**No citation line (mandatory):** Nothing goes below the fee table attributing the figures to
+anyone — not a directory, not Yellow Slate, not the school's own website. The word "source"
+does not appear in the post at all, and QC fails a post that contains it. The figures are stated
+as plain fact: "Annual fees run from ₹1,20,000 in Nursery to ₹1,48,000 in Grade 2."
 
-```
-*Source: [School Name] Official Website — Mandatory Disclosure Page*
-```
-
-or
-
-```
-*Source: Edustoke.com*
-```
-
-- Always cite the actual source used during research (Step 2.2).
-- If fee data came from the school's official website, mention the specific page (e.g., Mandatory Disclosure, Fees page, PDF download).
-- If fee data came from Edustoke or Ezyschooling, cite them as source but do NOT hyperlink them.
-- If fee data is a range from multiple sources, cite all sources used.
+- Any caveat goes in plain words instead of an attribution: "Fees are for the 2026-27 session
+  and include transport."
+- Where the research is thin, say what is not published: "Class-wise figures are not published."
+- The research trail stays in the fact sheet in `data/research/`, which keeps every URL.
 
 **How to word the fee section depends on how much you found. Three tiers — do not mix them up:**
 

@@ -34,16 +34,23 @@ def test_wrong_bullet_count_fails():
 
 
 def test_edustoke_link_fails():
-    md = load().replace("Source: Delhi Public School Kalkaji Official Website",
-                        "Source: [Edustoke](https://www.edustoke.com/x)")
+    md = load().replace("- Known for sports.",
+                        "- Listed on [Edustoke](https://www.edustoke.com/x).")
     passed, lines = check_blog(md, KW)
     assert any("Edustoke" in l for l in fails(lines))
 
 
-def test_missing_fee_source_fails():
-    md = load().replace("Source: Delhi Public School Kalkaji Official Website", "")
-    passed, lines = check_blog(md, KW)
-    assert any("no Source: line" in l for l in fails(lines))
+def test_a_source_line_fails():
+    """The post attributes nothing to anyone, so the word cannot appear at all -- not
+    under a fee table, not naming Yellow Slate, not naming the school's own website."""
+    for line in ("Source: Delhi Public School Kalkaji Official Website",
+                 "Source: Yellow Slate research",
+                 "Fees above come from the school's published fee source."):
+        md = load().replace("- Known for sports.",
+                            "- Known for sports." + chr(10) * 2 + line)
+        passed, lines = check_blog(md, KW)
+        assert not passed, line
+        assert any("never says 'source'" in l for l in fails(lines)), line
 
 
 def test_too_few_faqs_fails():
@@ -144,7 +151,7 @@ def test_a_fee_section_that_only_says_contact_the_school_fails():
     """
     md = load().replace(
         "The published annual fee is about Rs. 95,000 for the 2026-27 session. "
-        "Class-wise figures are not published.\n\nSource: Yellow Slate research",
+        "Class-wise figures are not published.",
         "Contact the school for the latest details.")
     passed, lines = check_blog(md, KW)
     assert not passed
@@ -193,7 +200,7 @@ ABSENCES = """## Documented absences
 
 
 def no_fee_amount(md):
-    """School 1's fee table and amount removed, its Source line kept."""
+    """School 1's fee table and amount removed."""
     return md.replace("| Class | Annual Fee |\n| --- | --- |\n| Nursery | 1,20,000 |\n",
                       "Fees are not published.\n", 1)
 
@@ -251,15 +258,6 @@ def test_absence_outside_the_block_is_ignored():
              "directory carries a figure for this school at all\n")
     passed, lines = check_blog(no_fee_amount(load()), KW, notes=notes)
     assert not passed
-
-
-def test_declared_fee_absence_does_not_excuse_a_published_table_with_no_source():
-    """The escape names one failure. A school that did publish a table still needs its
-    Source line, so declaring an absence cannot wave the fee rules through as a group."""
-    md = load().replace("Source: Delhi Public School Kalkaji Official Website", "", 1)
-    passed, lines = check_blog(md, KW, notes=ABSENCES)
-    assert not passed
-    assert any("fee table has no Source: line" in l for l in fails(lines))
 
 
 def test_documented_absence_does_not_excuse_other_schools_rules():
@@ -384,7 +382,7 @@ def test_a_named_third_party_site_fails():
     # The Gwalior blog shipped with "Careers360 lists about 3,637 students" and
     # "Source: Edustoke.com" in twelve places. The post is Yellow Slate's own.
     for named in ("Careers360 lists about 3,637 students and 118 teachers.",
-                  "*Source: Ezyschooling.com. Figures include boarding.*",
+                  "*Ezyschooling.com lists the fee. Figures include boarding.*",
                   "EducationWorld ranks it 8th among Gwalior co-ed day schools.",
                   "Parents on Justdial rate it 4.4 out of 5."):
         md = load().replace("- Known for sports.", f"- {named}")

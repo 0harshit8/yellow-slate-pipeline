@@ -2,7 +2,7 @@ Finding the right school is one of the bigger decisions for your family. This gu
 
 The schools covered are Delhi Public School Kalkaji and Bal Bharati Public School Kalkaji.
 
-Each section lists data from official sources.
+Each section lists what the school publishes.
 
 ## 1. Delhi Public School Kalkaji
 
@@ -38,8 +38,6 @@ Delhi Public School Kalkaji is a CBSE school in Kalkaji offering Nursery to 12.
 | --- | --- |
 | Nursery | 1,20,000 |
 
-Source: Delhi Public School Kalkaji Official Website
-
 ## 2. Bal Bharati Public School Kalkaji
 
 [btn_admissions id="900002"]
@@ -67,8 +65,6 @@ Source: Delhi Public School Kalkaji Official Website
 ### Fee Structure
 
 The published annual fee is about Rs. 95,000 for the 2026-27 session. Class-wise figures are not published.
-
-Source: Yellow Slate research
 
 #### Conclusion
 

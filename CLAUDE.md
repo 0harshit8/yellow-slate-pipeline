@@ -23,12 +23,17 @@
   12); `stages/cms.py` creates missing schools and resolves their areas. Volumes are the one
   input that must come from the user by hand.
 - Ensure generated blog admission, fee, parent review, and graph sections are populated with real data; never output empty or placeholder graphs.
-- Never name a third-party site in the published blog. No "Ezyschooling says", "per Careers360",
-  "Source: Edustoke.com" -- not in prose, not in a table cell, not in a Source line. State the
-  figure as Yellow Slate's own: "The campus has 3,637 students and 118 teachers." The school
-  itself, its board (CBSE, ICSE, CISCE) and government registries are not third parties and
-  may be named. This applies to the blog only: fact sheets in `data/research/` must keep every
-  source URL, because that is the verification trail and the writer needs it to judge a figure.
+- The published blog attributes nothing to anyone. No `Source:` line under a fee table, no
+  "according to", no "Ezyschooling says", no "per Careers360" -- and not "Source: Yellow Slate
+  research" or "Source: <School> Official Website" either, because naming ourselves or the
+  school is still attribution. The word "source" must not appear in the post at all; `qc.py`
+  fails a post that contains it. State every figure as plain fact ("The campus has 3,637
+  students and 118 teachers") and write any caveat in plain words ("Fees are for 2026-27 and
+  include transport"). The school, its board (CBSE, ICSE, CISCE) and government registries may
+  be the subject of a sentence, never the authority for a figure, and a third-party directory
+  may not be named at all. This applies to the blog only: fact sheets in `data/research/` must
+  keep every source URL, because that is the verification trail and the writer needs it to
+  judge a figure.
 - Every school in a blog gets a photo of its building, and the pipeline goes looking for
   it. The researcher works a ladder and records `IMAGE_URL`: a page it has already fetched
   (`og:image`, hero, About Us), the site's gallery and campus-tour pages, the school's

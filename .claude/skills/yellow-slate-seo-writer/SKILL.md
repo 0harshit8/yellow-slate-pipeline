@@ -273,7 +273,7 @@ Follow the exact structure from `references/content-structure-listicle.md`:
    - Parent Review H3 with 4–6 percentage-based bullets
    - Parent Review Graph (pastel horizontal bar chart)
    - Admission Process H3 (~100–150 words, bullet points)
-   - Fee Structure H3 (markdown table when data available, with source citation below the table)
+   - Fee Structure H3 (markdown table when data available, with no citation line below it)
 3. **Conclusion** (H4, 80–120 words, top 2–3 schools by category)
 4. **FAQ Section** (minimum 5, school-specific answers)
 
@@ -324,7 +324,7 @@ same value the first bullet's profile URL is built from.
 
 1. **Headings:** H2 for school names (`## 1. School Name`). H3 for subsections. H4 for Conclusion.
 2. **School info tables:** Two columns with headers `Detail` and `Information`. Always include both headers.
-3. **Fee tables:** Multi-column with headers when class-wise data available. Always markdown — never images. Include a source line below the fee table **only when the source is the school itself** (e.g., "Source: [School Name] Official Website — Mandatory Disclosure Page"). **Never name a third-party site anywhere in the post** — no "Source: Edustoke.com", no "per Careers360", no "Ezyschooling lists", in prose, table cells or source lines. Where the figure came from an aggregator, write exactly "Source: Yellow Slate research" and state the figure as our own, with any caveat written plainly: "Fees are for 2025-26 and include boarding." Every fee section still needs a source line — QC fails one without it. The school, its board (CBSE, ICSE, CISCE) and government registries are not third parties and may be named.
+3. **Fee tables:** Multi-column with headers when class-wise data available. Always markdown — never images. **No citation line below the table, and no attribution anywhere in the post** — not a directory, not Yellow Slate, not the school's own website. The word "source" must not appear in the post at all; QC fails a post that contains it. State every figure as plain fact ("Annual fees run from ₹1,20,000 in Nursery to ₹1,48,000 in Grade 2") and write any caveat in plain words ("Fees are for 2025-26 and include boarding"). Naming a third-party site is out for the same reason — no "per Careers360", no "Ezyschooling lists", in prose or in a table cell. The school, its board (CBSE, ICSE, CISCE) and government registries may be named as subjects of a sentence, never as the authority for a figure. The research trail stays in the fact sheet in `data/research/`.
 4. **Bullets:** Exactly 3 per school introduction. First bullet always starts with hyperlinked school name.
 5. **Shortcodes:** `[btn_admissions id="XXX"]` immediately after H2, where XXX is the school's CMS ID. If no ID was given for a school, leave id="" and flag it. Other shortcodes only if IDs provided.
 6. **No fictional data — but "unknown" is a last resort, not a first move.** Before writing any
@@ -360,7 +360,7 @@ same value the first bullet's profile URL is built from.
 
 - **Primary keyword** in: title, first paragraph, 2–3 H2/H3 headings naturally. Target density: 1–2%.
 - **FAQ-style headings**: FAQ section handles this — don't force question headings elsewhere.
-- **Sources**: Embed as contextual hyperlinks (never "click here" or naked URLs). Paraphrase — never quote.
+- **Attribution**: none. No citation lines, no "according to", no naked URLs, and the word "source" nowhere in the post. Paraphrase — never quote.
 - **Internal links**: 3–5 from sitemap, flowing naturally with descriptive anchor text.
 - Use `[read_more_blogs]` shortcode format for all internal links within school info tables,
   with the link built from the school's CMS slug (see the shortcode reference).
@@ -388,14 +388,13 @@ Before delivering the final post, verify ALL of these:
 - [ ] Graph data matches text-based review percentages exactly
 - [ ] Admission process: ~100–150 words with bullet points
 - [ ] Fee structure as markdown text table (mandatory unless only range available)
-- [ ] Fee source line present below a fee table taken from the school's own page (e.g., "Source: School Official Website"); absent where the figure came from an aggregator
+- [ ] No citation line below any fee table, and the word "source" nowhere in the post
 - [ ] No third-party site named anywhere in the post (Edustoke, Ezyschooling, Careers360, EducationWorld, Justdial, SchoolMyKids, AmbitionBox, Uniapply, TargetStudy, Wikipedia)
 - [ ] Conclusion present with top school recommendations by category
 - [ ] FAQ section present with minimum 5 questions and school-specific answers
 
 ### SEO & Content
 - [ ] Primary keyword at 1–2% density, natural placement
-- [ ] All sources embedded as hyperlinks (no naked URLs)
 - [ ] 3–5 internal links integrated
 - [ ] No negative keywords used
 - [ ] Tone matches brand voice (third person, supportive, calm, active voice)
