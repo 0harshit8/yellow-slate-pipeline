@@ -146,6 +146,18 @@ These are worked out from past runs. Use them rather than inventing your own.
   each, while the researchers reported "no review signal" for nine of ten
   schools — they had only asked rung 1.
 
+  **Turning reviews into the percentages.** Read the review texts on every page you
+  find. For each of the five aspects (Academics, Infrastructure, Teachers/Staff,
+  Extracurriculars, Management), the share is the reviews that express a sentiment on
+  it, split positive/negative. Use a percentage a page states outright; otherwise
+  estimate it from how often the aspect comes up and how it is judged. If a school has
+  several listings in the city under the same name, read them all and combine them,
+  stating each count in `REVIEWS_BASE`. Say in `REVIEWS_BASE` how satisfied reviewers
+  are overall, and the review dates; prefer recent ones but still use old ones. An
+  aspect with too little data is left out and named in `REVIEWS_BASE` ("limited
+  mentions, generally positive"), never padded. A rating with no review text at all
+  gives `REVIEWS_BASE` only, no category split.
+
 ## Where each field comes from
 
 **Board, grades, year established, medium, co-ed, location.** The UDISE record

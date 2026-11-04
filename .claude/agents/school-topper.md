@@ -51,7 +51,8 @@ sheet.
 
 Indian school names repeat across cities and across branches of one trust. Before you
 record anything, confirm the page is **this** school in **this** locality, by address, pin
-code or phone number — not by name.
+code or phone number — not by name. (Reviews are the exception: see the reviews section,
+where name and city are enough.)
 
 Two mistakes already shipped from this pipeline:
 
@@ -81,6 +82,11 @@ in `REVIEWS_BASE`. A different school, or the same name in another city, still d
    - every visible review text, with its date
 3. Turn that into the six categories the sheet uses: Academics, Infrastructure,
    Teachers/Staff, Extracurriculars, Management, Fee Satisfaction. Each is `<pos>/<neg>`.
+   The share is the reviews that express a sentiment on that aspect. Use a percentage a
+   page states; otherwise estimate it from how often the aspect is mentioned and how it
+   is judged. If the school has several same-name listings in the city, read and combine
+   them, stating each count in `REVIEWS_BASE`, along with overall satisfaction and the
+   review dates. A rating with no review text gives `REVIEWS_BASE` only, no split.
 
 **Be honest about the base.** The ratings count and the number of readable reviews are
 usually very different numbers — 185 ratings with 10 visible texts is normal, and most of
