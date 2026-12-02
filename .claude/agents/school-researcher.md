@@ -66,6 +66,16 @@ school in the same city count, whichever branch or locality the page names — s
 so in `REVIEWS_BASE` when the page is plainly a different branch. A different
 school, or the same name in another city, is still the wrong page.
 
+**Thin data: go broad, for fees, admissions and reviews.** Try this school's own
+locality first. If fees, the admission process or reviews come back thin or empty,
+search `"<school name>" <city>` with no area and use what any branch of the same
+school in the same city publishes: branches differ little, so it holds for this one.
+The name and the city must still match; a different school, or the same name in
+another city, is the wrong page. Record it in `FEES_NOTE`, `ADMISSIONS` or
+`REVIEWS_BASE` ("fees from the Sector 62 branch") so the writer can judge it. The
+writer will not print that note, so keep it out of anything meant for the post. Where
+a branch's fee differs from this campus's, prefer a figure for this campus.
+
 **Invented data.** Never fill a field with something you did not find. An
 omitted row is correct; a guessed row is a published error.
 

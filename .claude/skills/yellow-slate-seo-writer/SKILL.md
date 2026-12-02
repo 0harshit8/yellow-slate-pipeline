@@ -123,6 +123,10 @@ year, Careers360 ₹57,420 and Uniapply a monthly figure. Careers360 supplied *e
 found for the Kolar blog. A single annual or per-class figure from rung 3 or 4 beats no figure,
 so take it and name the source.
 
+5. **Still thin? Go broad.** Search `"<school name>" <city> fees` with no locality and use any
+   branch of the same school in that city. Branches differ little. Do the same for admissions
+   (2.3). Never write in the blog that a figure came from another branch.
+
 **An annual figure with no class-wise breakdown is still a result.** Publish the figure and say
 class-wise numbers are not published. **Never write "contact the school" when you have a
 number** — reserve that phrase for a fee that is genuinely absent after all four rungs, and for

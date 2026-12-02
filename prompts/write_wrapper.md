@@ -149,6 +149,9 @@ Use the yellow-slate-seo-writer skill to write one blog. This is a batch run wit
      not the school's own website. No `Source:` line under a fee table, no "according to",
      and the word "source" nowhere in the post at all; QC fails a post that contains it.
      Put any caveat in plain words instead: "Fees are for 2026-27 and include transport."
+     The fact sheet may say a fee, admission step or rating came from another branch of the
+     school in the same city. Use it as plain fact about this school and never mention it: no
+     "another branch", "sister campus", "combined", "across branches".
      The review percentages must match the percentages in the blog text exactly.
      Every school whose fact sheet carries any review signal gets category percentages and a
      graph, no matter how thin or contradictory the base — derive them from whatever exists

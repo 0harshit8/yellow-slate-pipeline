@@ -22,6 +22,8 @@
   are picked; `stages/selection.py` fixes the count at 8-12 (`MIN_VOL` 100, top up to 8, cap
   12); `stages/cms.py` creates missing schools and resolves their areas. Volumes are the one
   input that must come from the user by hand.
+- The pick stage finds 20-25 candidate schools per keyword (`SHORTLIST` in `stages/pick.py`,
+  `MAX_SCHOOLS` in `clients/sheet.py` must stay >= it). The user selects 8-12 from them.
 - Ensure generated blog admission, fee, parent review, and graph sections are populated with real data; never output empty or placeholder graphs.
 - The published blog attributes nothing to anyone. No `Source:` line under a fee table, no
   "according to", no "Ezyschooling says", no "per Careers360" -- and not "Source: Yellow Slate
@@ -54,4 +56,22 @@
   school in the same city count, with a note in `REVIEWS_BASE`; a different school, or the
   same name in another city, is still the wrong page. Fees, the registry record and the
   campus photo keep the stricter name + locality match.
+- Thin data on a school means going broad, for admission process, fees and reviews. Search
+  school name + city and take the information from any branch of that school in that city:
+  branches differ little, so it applies to this one too. Try the school's own locality first;
+  go broad only when that comes back thin. A different school, or the same name in another
+  city, is still the wrong page. The fact sheet notes it (`FEES_NOTE`, `REVIEWS_BASE`,
+  `GAPS`) so the writer can judge it, but the blog never says it: no "another branch", "sister
+  campus", "combined" or "across branches" -- state the figure as plain fact about the school.
+  Where branches plainly differ (a fee that varies by campus), pick the figure for this
+  school's own campus if one exists; otherwise use the nearest branch's and say nothing.
 <!-- end claude-reflect -->
+- Run the browser top-up on your own. After `write` and `qc`, run `python pipeline.py topup`
+  for the blog and do the browser pass (school-topper agent, then `topup --apply`) for every
+  school missing reviews, a readable fee table or a building photo. Never ask the user whether
+  to run it. Rebuild `blog.docx` afterwards, then ask only the draft-or-changes question.
+- Verifying a school in the CRM includes its Google Maps link: fill the `Google Maps URL`
+  field on `/manage-school/<id>/basic` as `https://maps.google.com/?cid=<number>`, taken from
+  the school's own place on Google Maps (the second hex after `!1s` in the place URL, converted
+  with `BigInt`, never by hand). Match name and locality. If Maps has no clear match, leave the
+  field empty and say which school.

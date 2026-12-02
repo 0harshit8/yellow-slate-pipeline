@@ -37,7 +37,7 @@ STATUSES = ["new", "picked", "approved", "cms_done", "written", "qc_pass", "qc_f
 
 # Schools queue columns. E (blog) and F (row kind) are hidden bookkeeping.
 QUEUE_HEADERS = ["School", "Count", "Vol", "✓", "Blog", "Kind", "Area"]
-MAX_SCHOOLS = 15
+MAX_SCHOOLS = 25  # must be >= pick.SHORTLIST or the sheet silently drops candidates
 
 
 def open_sheet():

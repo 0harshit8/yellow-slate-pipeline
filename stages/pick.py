@@ -17,7 +17,7 @@ from stages.names import merge, normalize
 EXCLUDE = ["yellowslate.com", "youtube.com", "facebook.com", "instagram.com", "quora.com", "reddit.com"]
 MAX_PAGES = 10
 PAGE_CHARS = 12000  # per page, keeps the prompt well inside one headless run
-SHORTLIST = 15
+SHORTLIST = 25  # 20-25 candidates; Harshit ticks 8-12 of them (see selection.py)
 
 # Directories that carry a city's whole school list WITH each school's locality. Searched
 # separately and put first, because they rarely rank for "best schools in X" and the pages
